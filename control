@@ -1,0 +1,9 @@
+Package: com.dynamiccow-jb
+Name: DynamicCow JB
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: Enable Dynamic Island on any device by modifying MobileGestalt (jailbreak version, root required)
+Maintainer: Ray835999
+Author: Ray835999
+Section: Tweaks
+Depends: firmware (>= 15.0)
