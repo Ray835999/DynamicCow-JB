@@ -1,5 +1,6 @@
 #import <Foundation/Foundation.h>
 #import <sys/stat.h>
+#import <unistd.h>
 
 #define PLIST_PATH @"/var/containers/Shared/SystemGroup/systemgroup.com.apple.mobilegestaltcache/Library/Caches/com.apple.MobileGestalt.plist"
 #define BACKUP_PATH @"/var/mobile/.DynamicCow-backup.plist"
@@ -103,7 +104,7 @@ static BOOL setSubtype(int newValue) {
 
     printf("ArtworkDeviceSubType set to %d. Respringing in 3 seconds...\n", newValue);
     sleep(3);
-    system("killall -HUP SpringBoard");
+    if (fork() == 0) { execl("/usr/bin/killall", "killall", "-HUP", "SpringBoard", NULL); _exit(0); }
     return YES;
 }
 
@@ -124,7 +125,7 @@ static BOOL restorePlist(void) {
         }
         printf("Restored from backup. Respringing in 3 seconds...\n");
         sleep(3);
-        system("killall -HUP SpringBoard");
+        if (fork() == 0) { execl("/usr/bin/killall", "killall", "-HUP", "SpringBoard", NULL); _exit(0); }
         return YES;
     } else {
         printf("No backup found.\n");
